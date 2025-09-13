@@ -1,0 +1,143 @@
+Product Requirements Document (PRD)
+
+Project: Driver Drowsiness Detection System
+Version: 1.0
+Owner: [Your Name / Team]
+Date: [Insert Date]
+
+1. Problem Statement
+
+Road accidents caused by driver fatigue are a major safety concern worldwide. Traditional safety mechanisms (seatbelts, airbags) protect only after an accident, not before. There is a need for a real-time system that detects driver drowsiness early and alerts them to prevent accidents.
+
+2. Goals & Objectives
+
+Detect driver drowsiness in real-time using camera-based monitoring.
+
+Alert the driver immediately (alarm sound/vibration/notification) to avoid accidents.
+
+Non-intrusive solution (no wearable hardware required).
+
+Lightweight and affordable — deployable on embedded systems (Raspberry Pi) or mobile devices.
+
+3. Key Features
+
+Face & Eye Tracking
+
+Detect driver’s face using camera feed.
+
+Track eye movement (open/closed, blink rate).
+
+Drowsiness Detection Logic
+
+Measure Eye Aspect Ratio (EAR) from facial landmarks.
+
+Trigger drowsiness alert if eyes remain closed for > threshold (e.g., 2–3 seconds).
+
+Alerts & Notifications
+
+Sound alarm / vibration when drowsiness detected.
+
+Visual warning on dashboard/mobile app.
+
+Logging & Reports (Optional - Advanced)
+
+Store drowsiness events (timestamp, duration).
+
+Provide analytics on driver fatigue patterns.
+
+Hardware Flexibility
+
+Works with standard USB/web cameras.
+
+Portable to Raspberry Pi + IR camera for low-light environments.
+
+4. Scope
+In-Scope
+
+Real-time face and eye detection using computer vision.
+
+Drowsiness detection via EAR and blink rate.
+
+Audio/visual alerts.
+
+PC/embedded device deployment.
+
+Out-of-Scope (Future Enhancements)
+
+Steering wheel grip sensors.
+
+Heartbeat sensors for driver health monitoring.
+
+Integration with vehicle’s braking/steering system.
+
+Cloud-based analytics dashboard.
+
+5. Users & Use Cases
+
+Primary User: Drivers (truck drivers, cab drivers, long-distance commuters).
+
+Use Cases:
+
+Driver feels sleepy → system detects prolonged eye closure → system triggers alarm.
+
+Driver on long highway → frequent micro-sleeps detected → log stored for fleet manager.
+
+6. System Architecture (High-Level)
+Camera → Face Detection (OpenCV / Mediapipe) 
+       → Eye Landmark Detection 
+       → EAR Calculation 
+       → Drowsiness Decision Logic 
+       → Alert System (Sound/Notification)
+
+7. Functional Requirements
+
+Face Detection
+
+The system must detect and track the driver’s face in real time.
+
+Eye State Detection
+
+System must determine if eyes are open or closed using EAR.
+
+Drowsiness Detection Logic
+
+If eyes remain closed for more than N consecutive frames, trigger an alert.
+
+Alert System
+
+System must play an alarm sound immediately upon detection.
+
+Optionally trigger vibration (if connected to mobile/steering system).
+
+Performance
+
+Must process video at ≥15 FPS.
+
+Must work in day and night conditions (with IR camera).
+
+8. Non-Functional Requirements
+
+Accuracy: >90% correct drowsiness detection under normal conditions.
+
+Latency: Alert triggered within 1 second of detection.
+
+Usability: Minimal setup, plug-and-play.
+
+Scalability: Should run on both high-end systems and embedded devices.
+
+9. Success Metrics
+
+Detection accuracy (% of correctly flagged drowsy states).
+
+False alarm rate (must be <10%).
+
+Average alert response time (<1s).
+
+Number of accidents prevented (if deployed in real fleet).
+
+10. Risks & Mitigation
+Risk	Mitigation
+Poor lighting conditions	Use IR camera or image preprocessing.
+False positives (normal blinking)	Tune EAR threshold and time window.
+High processing load on embedded devices	Optimize with lightweight models, reduce resolution.
+Driver discomfort from false alarms	Allow sensitivity calibration.
